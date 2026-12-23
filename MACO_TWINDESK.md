@@ -19,7 +19,7 @@ MACO's personal clone of **TwinDesk v3.3.5** (`InukaAsith/TwinDesk`, GNU GPL-3.0
 | TwinDesk Web (`twindesk.local`) | MACO dark/glass theme (`web/maco.css`), dark default, **Uzbek (`web/lang/uz.js`, 622 strings) as the default language**, `MACO TwinDesk` title / manifest name |
 | Updates | update check points to this repository (`shared/updates.js`: `Maco3X/maco-twindesk`), never to upstream |
 | Local API | **on by default** (`windows/settings.js`: `localApi !== false`); new routes `GET /v1/maco/info`, `POST /v1/maco/web/open` (`windows/maco-api.js`, `shared/localapi.js`) for MACO 2.0's bridge (`maco/twindesk_bridge.py`) |
-| Build | `.github/workflows/maco-windows.yml`: unsigned **x64 installer + x64 Portable** on `windows-latest` (push to `main` or manual run), uploaded as artifacts |
+| Build | `.github/workflows/maco-windows.yml`: unsigned **x64 installer + x64 Portable** on `windows-latest` (push to `main` or manual run), uploaded as artifacts. `windows-helper/capture/build.cmd` adds `/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS` so the capture helper compiles on the current `windows-latest` MSVC (14.52 turned the deprecated `<experimental/coroutine>` use into error C2338) |
 
 Everything else — the pairing, screens, files, clipboard, input lane — is upstream TwinDesk 3.3.5.
 
