@@ -1,0 +1,108 @@
+name: Build MACO TwinDesk (Windows)
+
+# MACO TwinDesk — personal MACO clone of TwinDesk (GPL-3.0, upstream InukaAsith/TwinDesk).
+# Builds the unsigned Windows installer and Portable .exe on GitHub's Windows runner and
+# uploads them as run artifacts. No code signing (no SignPath, no Authenticode).
+#
+# Triggered by a push to main that touches the Windows app, and by hand (workflow_dispatch).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'windows/**'
+      - 'windows-helper/**'
+      - 'shared/**'
+      - 'web/**'
+      - 'native/**'
+      - '.github/workflows/maco-windows.yml'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to build
+        required: false
+        default: main
+      portable:
+        description: Also build the Portable .exe
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maco-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || 'main' }}
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check the PowerShell scripts parse
+        shell: powershell
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem windows/scripts/*.ps1, windows-helper/calls/*.ps1) {
+            $errs = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errs)
+            foreach ($e in $errs) { Write-Output "$($f.Name):$($e.Extent.StartLineNumber): $($e.Message)"; $bad++ }
+          }
+          if ($bad) { exit 1 }
+
+      - name: Rust toolchain (for the tdfast input lane)
+        run: |
+          rustup toolchain install stable --profile minimal || true
+          rustup default stable || true
+          rustup target add x86_64-pc-windows-msvc || true
+          echo "$USERPROFILE/.cargo/bin" >> "$GITHUB_PATH"
+          cargo --version || true
+
+      - name: Install dependencies
+        working-directory: windows
+        run: npm install
+
+      - name: Build the MACO TwinDesk installer (x64)
+        working-directory: windows
+        run: npm run dist -- x64
+        env:
+          # Empty in this repository: unsigned on purpose.
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+
+      - name: Build MACO TwinDesk Portable (x64)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.portable }}
+        working-directory: windows
+        run: npm run dist:portable -- x64
+
+      - name: List the build outputs
+        run: ls -l windows/dist/*.exe || true
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: maco-twindesk-windows-x64
+          path: windows/dist/MACO-TwinDesk-Setup-*.exe
+          if-no-files-found: error
+
+      - name: Upload the Portable .exe
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.portable }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: maco-twindesk-portable-x64
+          path: windows/dist/MACO-TwinDesk-Portable-*.exe
+          if-no-files-found: error
