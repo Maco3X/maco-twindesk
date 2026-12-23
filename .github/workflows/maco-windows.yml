@@ -5,6 +5,10 @@ name: Build MACO TwinDesk (Windows)
 # uploads them as run artifacts. No code signing (no SignPath, no Authenticode).
 #
 # Triggered by a push to main that touches the Windows app, and by hand (workflow_dispatch).
+#
+# Run steps use the runner's default PowerShell (pwsh): the build calls `tar` on Windows paths
+# (windows/scripts/fetch-adb.js), and under Git Bash the MSYS tar reads `C:\...` as a remote host.
+# The steps that need bash say so.
 
 on:
   push:
@@ -38,9 +42,6 @@ concurrency:
 jobs:
   build:
     runs-on: windows-latest
-    defaults:
-      run:
-        shell: bash
 
     steps:
       - name: Checkout
@@ -65,6 +66,7 @@ jobs:
           if ($bad) { exit 1 }
 
       - name: Rust toolchain (for the tdfast input lane)
+        shell: bash
         run: |
           rustup toolchain install stable --profile minimal || true
           rustup default stable || true
@@ -90,6 +92,7 @@ jobs:
         run: npm run dist:portable -- x64
 
       - name: List the build outputs
+        shell: bash
         run: ls -l windows/dist/*.exe || true
 
       - name: Upload the installer
