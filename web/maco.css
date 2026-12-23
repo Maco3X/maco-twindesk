@@ -1,0 +1,79 @@
+/* MACO TwinDesk — MACO's dark / glass look over TwinDesk Web (the page an iPhone opens at twindesk.local).
+   Personal clone of TwinDesk (GPL-3.0, upstream InukaAsith/TwinDesk). Loaded after app.css. */
+
+:root {
+  --accent: #0a84ff;
+  --maco-mint: #8cffd2;
+  --maco-glow: rgba(10, 132, 255, 0.42);
+}
+
+html.dark {
+  --outer: #04070b;
+  --sheet: rgba(10, 14, 20, 0.86);
+  --card: rgba(255, 255, 255, 0.055);
+  --chip: rgba(255, 255, 255, 0.09);
+  --accent-soft: color-mix(in srgb, var(--accent) 24%, transparent);
+  --line: rgba(255, 255, 255, 0.09);
+  --hover: rgba(255, 255, 255, 0.07);
+  --text: #f5f7fa;
+  --muted: #8a98b0;
+  --faint: #5b6678;
+  --good: #30d158; --warn: #ff9f0a; --bad: #ff453a; --track-off: rgba(255, 255, 255, 0.16);
+  --shadow: none;
+  --border: 1px solid rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+html.dark body {
+  background:
+    radial-gradient(1100px 700px at 10% -12%, rgba(10, 132, 255, 0.30), transparent 60%),
+    radial-gradient(900px 620px at 112% 112%, rgba(140, 255, 210, 0.13), transparent 55%),
+    var(--outer);
+  background-attachment: fixed;
+}
+
+html.dark .sheet {
+  background: var(--sheet);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 0;
+}
+
+html.dark .card,
+html.dark .hero,
+html.dark .qtile,
+html.dark .feat > div,
+html.dark .file,
+html.dark .nav {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+html.dark .card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03)); }
+html.dark .hero { background: linear-gradient(155deg, rgba(10, 132, 255, 0.22), rgba(10, 14, 20, 0.55) 58%), var(--card); }
+html.dark .nav { background: rgba(14, 20, 30, 0.82); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 12px 44px rgba(0, 0, 0, 0.5); }
+html.dark .field { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); }
+
+.identity .name {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #f5f7fa 20%, var(--maco-mint) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.identity img.logo,
+.promo img { filter: drop-shadow(0 0 18px var(--maco-glow)); }
+
+html.dark .btn.primary {
+  background: linear-gradient(180deg, #2b9bff, #0a84ff);
+  border-color: transparent;
+  box-shadow: 0 10px 28px var(--maco-glow);
+}
+
+html.dark .pill-tag { background: rgba(140, 255, 210, 0.14); color: var(--maco-mint); }
+
+html.dark ::selection { background: rgba(10, 132, 255, 0.35); }

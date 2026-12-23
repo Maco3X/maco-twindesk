@@ -411,7 +411,7 @@ class WebHub extends EventEmitter {
       // start_url carries what the page had after its #: an app added to the Home Screen opens paired.
       res.writeHead(200, { ...head, 'Content-Type': MIME['.webmanifest'] });
       return res.end(JSON.stringify({
-        id: '/', name: `TwinDesk · ${this.self().name}`, short_name: 'TwinDesk', display: 'standalone', background_color: '#0b0d12', theme_color: '#0b0d12',
+        id: '/', name: `MACO TwinDesk · ${this.self().name}`, short_name: 'MACO TwinDesk', display: 'standalone', background_color: '#05080c', theme_color: '#05080c',
         start_url: '/' + (u.searchParams.get('h') ? '#' + u.searchParams.get('h') : ''), scope: '/',
         icons: [{ src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' }],
         // Android: TwinDesk in the share menu (web/sw.js takes what's shared) and on a long press of the icon.

@@ -17,6 +17,9 @@
 //   POST /v1/layout  {cells, cursor?}    → the new layout after the change (Multi-device only)
 //   GET  /v1/debug/devices               → [{id, name, os, state, via, hello}] every device of the mesh
 //   POST /v1/debug/ask  {to, op, args}   → {ok, data, bin?: base64} (to: a device's id or name, or 'self')
+// MACO TwinDesk (this clone's additions for MACO 2.0's bridge, maco/twindesk_bridge.py; Windows):
+//   GET  /v1/maco/info                   → {app, version, platform, connected, device, web: {running, code, url, qr, …, devices}}
+//   POST /v1/maco/web/open               → opens this computer's TwinDesk Web page (http://twindesk.local) in its browser
 // Only this computer: it listens on 127.0.0.1, on a port of its own, and wants the key with every
 // request (Authorization: Bearer <key>). Both are written to local-api.json in TwinDesk's own folder
 // (readable by this user only), and the key is new each time it starts. A web page can't use it:
@@ -125,6 +128,10 @@ class LocalApi {
     const route = `${req.method} ${String(req.url || '').split('?')[0]}`;
     const answer = (p) => Promise.resolve(p).then((v) => send(200, v), (e) => send(500, { error: e.message || String(e) }));
     if (route === 'GET /v1/status') return answer(this.actions.status());
+    if (route === 'GET /v1/maco/info') {
+      if (!this.actions.maco) return send(404, { error: 'not MACO TwinDesk' });
+      return answer(this.actions.maco.info());
+    }
     if (route === 'GET /v1/layout') {
       if (!this.actions.layout || !this.actions.layout.get) return send(404, { error: 'not in Multi-device' });
       const v = this.actions.layout.get();
@@ -158,6 +165,10 @@ class LocalApi {
           const result = route.endsWith('/start') ? taskAlerts.start(body)
             : route.endsWith('/cancel') ? taskAlerts.cancel(body) : taskAlerts.finish(body);
           return send(result.code, result.body);
+        }
+        if (route === 'POST /v1/maco/web/open') {
+          if (!this.actions.maco || !this.actions.maco.openWeb) return send(404, { error: 'not MACO TwinDesk' });
+          return answer(this.actions.maco.openWeb());
         }
         if (route === 'POST /v1/send') {
           const paths = (Array.isArray(body.paths) ? body.paths : []).filter((p) => typeof p === 'string' && path.isAbsolute(p) && fs.existsSync(p)).slice(0, 1000);

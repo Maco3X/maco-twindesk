@@ -1,4 +1,9 @@
 <p align="center">
+  <b>MACO TwinDesk</b> — MACO's personal clone of TwinDesk (v3.3.5), adapted for Macho's iPhone (<code>twindesk.local</code>) + Windows setup: see <a href="MACO_TWINDESK.md">MACO_TWINDESK.md</a>.<br>
+  Upstream TwinDesk by <a href="https://github.com/InukaAsith/TwinDesk">InukaAsith</a>, GNU GPL-3.0.
+</p>
+
+<p align="center">
   <img src=".github/assets/icon.png" width="112" alt="TwinDesk icon">
 </p>
 

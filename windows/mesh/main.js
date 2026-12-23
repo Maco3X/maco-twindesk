@@ -528,6 +528,11 @@ function start() {
       send: () => null, // Send files of the selected device is the window's; not here yet
       clipboard: (text) => require('electron').clipboard.writeText(text), // then Clipboard shares it by its rules
       debug: dbg.api,
+      // MACO TwinDesk: /v1/maco/info and /v1/maco/web/open for MACO 2.0's bridge (windows/maco-api.js).
+      maco: require('../maco-api').createMacoActions({
+        app, web: () => web, shell,
+        status: () => { const s = hub.selectedId && hub.sessions.get(hub.selectedId); return { connected: !!(s && s.connected), device: s && s.connected ? s.displayName() : '' }; },
+      }),
       taskAlerts, // terminal task alerts to the phones (shared/task-alerts.js, bin/twindesk-notify)
     } });
     if (settings.app.localApi) applyLocalApi();

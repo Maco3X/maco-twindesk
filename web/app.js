@@ -19,8 +19,8 @@
   // As in the apps: the English text is the key; web/lang/<language>.js (written in by web/lang/pick.js
   // before this script) gives another language's; anything missing stays English. {name} parts are
   // filled once, so braces in a computer's name stay as they are. What goes to the computer stays English.
-  const LANGUAGES = [['en', 'English', '🇬🇧'], ['zh-CN', '简体中文', '🇨🇳'], ['zh-TW', '繁體中文', ''], ['ru', 'Русский', '🇷🇺'], ['tr', 'Türkçe', '🇹🇷'], ['pt-BR', 'Português (Brasil)', '🇧🇷'], ['de', 'Deutsch', '🇩🇪'], ['es', 'Español', '🇪🇸'], ['he', 'עברית', '🇮🇱']];
-  const LANG = (window.TwinDeskWeb && window.TwinDeskWeb.lang) || 'en';
+  const LANGUAGES = [['uz', 'Oʻzbekcha', '🇺🇿'], ['en', 'English', '🇬🇧'], ['zh-CN', '简体中文', '🇨🇳'], ['zh-TW', '繁體中文', ''], ['ru', 'Русский', '🇷🇺'], ['tr', 'Türkçe', '🇹🇷'], ['pt-BR', 'Português (Brasil)', '🇧🇷'], ['de', 'Deutsch', '🇩🇪'], ['es', 'Español', '🇪🇸'], ['he', 'עברית', '🇮🇱']];
+  const LANG = (window.TwinDeskWeb && window.TwinDeskWeb.lang) || 'uz';
   const MESSAGES = (window.TwinDeskWeb && window.TwinDeskWeb.messages) || {};
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
@@ -270,7 +270,7 @@
   const save = (o) => { try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (_) {} };
   const prefs = {
     sound: true, touch: 'pad', speed: 1, tap: true, pad: {}, pen: true, control: true, pacing: 'fast', quality: 'auto', mode: 'mirror', full: false,
-    theme: 'system', accent: '#0a84ff', keepAlive: false, push: true,
+    theme: 'dark', accent: '#0a84ff', keepAlive: false, push: true,
     ...((load().prefs) || {}),
   };
   const savePrefs = () => { const o = load(); o.prefs = prefs; save(o); };
@@ -788,7 +788,7 @@
     const who = el('span');
     const e = el('div', { class: 'identity' }, [
       el('img', { class: 'logo', src: logo(), alt: '' }),
-      el('div', { style: 'min-width:0' }, [el('div', { class: 'name', text: 'TwinDesk' }), el('div', { class: 'who' }, [dot, who])]),
+      el('div', { style: 'min-width:0' }, [el('div', { class: 'name', text: 'MACO TwinDesk' }), el('div', { class: 'who' }, [dot, who])]),
     ]);
     e.update = () => {
       dot.className = `dot${online() ? ' good' : S.conn === 'connecting' || S.conn === 'boot' ? ' warn' : ''}`;
@@ -1027,7 +1027,7 @@
     ];
     const promo = el('div', { class: 'promo' }, [
       el('img', { class: 'logo', src: logo(), alt: '' }),
-      el('h1', { text: 'TwinDesk' }),
+      el('h1', { text: 'MACO TwinDesk' }),
       el('p', { text: tr('Your computers and phone, working as one: screen, files, clipboard and input, shared across devices. Free and open source.') }),
     ]);
     const connect = card(tr('Connect to a computer'), [el('div', { class: 'pair-box' }, [serve, installBox, boxes, goBtn, scanBtn, err,
@@ -1229,7 +1229,7 @@
   function latestIpa() {
     if (ipaAsk) return ipaAsk;
     try { const k = sessionStorage.getItem('twindesk.web.ipa'); if (k) return (ipaAsk = Promise.resolve(k)); } catch (_) {}
-    ipaAsk = fetch('https://api.github.com/repos/InukaAsith/TwinDesk/releases?per_page=15', { headers: { Accept: 'application/vnd.github+json' } })
+    ipaAsk = fetch('https://api.github.com/repos/Maco3X/maco-twindesk/releases?per_page=15', { headers: { Accept: 'application/vnd.github+json' } })
       .then((r) => (r.ok ? r.json() : []))
       .then((list) => {
         for (const rel of Array.isArray(list) ? list : []) {
@@ -1247,7 +1247,7 @@
 
   function downloads() {
     const v = (S.pc && S.pc.version) || (S.serving && S.serving.version) || '';
-    const R = 'https://github.com/InukaAsith/TwinDesk/releases';
+    const R = 'https://github.com/Maco3X/maco-twindesk/releases';
     const f = (name) => (v ? `${R}/download/v${v}/${name.replace(/\{v\}/g, v)}` : `${R}/latest`);
     const L = [
       ['macOS', 'Apple silicon', f('TwinDesk-{v}-arm64.dmg')],
@@ -2257,16 +2257,16 @@
     page.append(
       el('div', { class: 'promo about-hero', style: 'padding-top:6px' }, [
         el('img', { class: 'logo', src: logo(), alt: '' }),
-        el('h1', { text: 'TwinDesk' }),
+        el('h1', { text: 'MACO TwinDesk' }),
         ver,
         el('p', { class: 'muted', text: tr('Use your computers and phones together: screens, files, clipboard and input.') }),
         el('p', { class: 'about-by', text: tr('by Inuka Asith') }),
       ]),
       card(tr('Made by'), [
         row('Inuka Asith', tr('Designed and built TwinDesk · inukaasith.vercel.app'), [chev()], go('https://inukaasith.vercel.app')),
-        row(tr('Source code'), 'github.com/InukaAsith/TwinDesk', [chev()], go('https://github.com/InukaAsith/TwinDesk')),
-        row(tr('All releases'), tr('Downloads for macOS, Windows, Linux, Android and iPhone'), [chev()], go('https://github.com/InukaAsith/TwinDesk/releases')),
-        row(tr('Report a problem'), tr('Issues on GitHub'), [chev()], go('https://github.com/InukaAsith/TwinDesk/issues')),
+        row(tr('Source code'), 'github.com/Maco3X/maco-twindesk', [chev()], go('https://github.com/Maco3X/maco-twindesk')),
+        row(tr('All releases'), tr('Downloads for macOS, Windows, Linux, Android and iPhone'), [chev()], go('https://github.com/Maco3X/maco-twindesk/releases')),
+        row(tr('Report a problem'), tr('Issues on GitHub'), [chev()], go('https://github.com/Maco3X/maco-twindesk/issues')),
       ]),
       card(tr('This device'), [devName, devModel, devSys, devBrowser, devScreen]),
       card(tr('This app'), [

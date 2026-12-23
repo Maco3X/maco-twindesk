@@ -169,7 +169,7 @@ async function main() {
   copyDeps(Object.keys(pkg.dependencies || {}));
   fs.writeFileSync(path.join(STAGE, 'package.json'), JSON.stringify({
     name: pkg.name, productName: pkg.productName, version: pkg.version, description: pkg.description,
-    license: pkg.license, author: 'inukaasith', main: 'windows/main.js', dependencies: pkg.dependencies,
+    license: pkg.license, author: 'inukaasith · MACO TwinDesk adaptation by Maco3X (GPL-3.0)', main: 'windows/main.js', dependencies: pkg.dependencies,
   }, null, 2));
 
   for (const arch of ARCHS) await (STORE ? packStore(arch) : PORTABLE ? packPortable(arch) : pack(arch));
@@ -247,15 +247,15 @@ async function packStore(arch) {
 }
 
 async function pack(arch) {
-  const name = (FULL_KVM ? 'TwinDesk-FullKVM-Setup-' : 'TwinDesk-Setup-') + pkg.version + (arch === 'x64' ? '' : '-' + arch) + '.exe';
+  const name = (FULL_KVM ? 'MACO-TwinDesk-FullKVM-Setup-' : 'MACO-TwinDesk-Setup-') + pkg.version + (arch === 'x64' ? '' : '-' + arch) + '.exe';
   console.log('Packaging ' + arch + '…');
   await builder.build({
     targets: builder.Platform.WINDOWS.createTarget('nsis', builder.Arch[arch]),
     projectDir: WIN,
     config: {
       appId: 'org.macshare.windows',
-      productName: 'TwinDesk',
-      copyright: 'Copyright (C) 2026 inukaasith',
+      productName: 'MACO TwinDesk',
+      copyright: 'Copyright (C) 2026 inukaasith · MACO TwinDesk adaptation (GPL-3.0)',
       electronVersion,
       directories: { app: STAGE, output: path.join(WIN, 'dist') },
       asar: false,
@@ -276,7 +276,7 @@ async function pack(arch) {
         uninstallerIcon: path.join(__dirname, 'icon.ico'),
         license: path.join(ROOT, 'LICENSE'),
         include: path.join(__dirname, FULL_KVM ? 'installer-fullkvm.nsh' : 'installer.nsh'),
-        shortcutName: 'TwinDesk',
+        shortcutName: 'MACO TwinDesk',
         createDesktopShortcut: true,
         createStartMenuShortcut: true,
         runAfterFinish: true,
@@ -290,15 +290,15 @@ async function pack(arch) {
 // TwinDesk Portable: electron-builder's portable .exe, which unpacks the app each run (as the user:
 // Run as administrator gives it its full level, windows/portable.js).
 async function packPortable(arch) {
-  const name = 'TwinDesk-Portable-' + pkg.version + (arch === 'x64' ? '' : '-' + arch) + '.exe';
+  const name = 'MACO-TwinDesk-Portable-' + pkg.version + (arch === 'x64' ? '' : '-' + arch) + '.exe';
   console.log('Packaging TwinDesk Portable for ' + arch + '…');
   await builder.build({
     targets: builder.Platform.WINDOWS.createTarget('portable', builder.Arch[arch]),
     projectDir: WIN,
     config: {
       appId: 'org.macshare.windows',
-      productName: 'TwinDesk',
-      copyright: 'Copyright (C) 2026 inukaasith',
+      productName: 'MACO TwinDesk',
+      copyright: 'Copyright (C) 2026 inukaasith · MACO TwinDesk adaptation (GPL-3.0)',
       electronVersion,
       directories: { app: STAGE, output: path.join(WIN, 'dist') },
       asar: false,

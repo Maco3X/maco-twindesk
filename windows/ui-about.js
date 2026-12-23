@@ -29,7 +29,7 @@ UI.tab({
       });
       return card;
     };
-    const nameEl = el('div', { class: 'about-name', text: 'TwinDesk', attrs: { 'data-literal': '' } });
+    const nameEl = el('div', { class: 'about-name', text: 'MACO TwinDesk', attrs: { 'data-literal': '' } });
     const verEl = el('div', { class: 'about-ver', attrs: { 'data-literal': '' } });
     const hero = el('div', { class: 'card about-hero keep-on' }, [
       el('div', { class: 'about-icon', attrs: { role: 'img', 'aria-label': I18n.t('TwinDesk icon') } }),
@@ -45,7 +45,7 @@ UI.tab({
     const updUnskip = UI.button(I18n.t('Don’t skip'), () => api.unskipUpdate && api.unskipUpdate(), 'small');
     const updGet = UI.button(I18n.t('Download'), () => api.openUpdate(), 'small primary'); // Install now where this copy updates in place
     const updWeb = UI.button(I18n.t('Download'), () => api.openLink('releases'), 'small'); // the release on GitHub, beside Install now
-    const updRow = UI.row('TwinDesk', '', [updStatus, updNotes, updUnskip, updGet, updWeb, updCheck], { literal: true });
+    const updRow = UI.row('MACO TwinDesk', '', [updStatus, updNotes, updUnskip, updGet, updWeb, updCheck], { literal: true });
     const updAuto = UI.switch((v) => api.setUpdates({ auto: v }), { label: I18n.t('Check for updates automatically') });
     // Install updates by themselves (shared/selfupdate.js), where this copy can update in place.
     const updInstall = UI.switch((v) => api.setUpdates({ install: v }), { label: I18n.t('Install updates automatically') });
@@ -68,7 +68,8 @@ UI.tab({
       ], { cls: 'keep-on' }),
       UI.card(I18n.t('Made by'), [
         UI.row('Inuka Asith', 'inukaasith.vercel.app', [link(I18n.t('Portfolio'), 'portfolio')]),
-        UI.row(I18n.t('Source code'), 'github.com/InukaAsith/TwinDesk', [link('GitHub', 'github')]),
+        UI.row(I18n.t('Source code'), 'github.com/Maco3X/maco-twindesk', [link('GitHub', 'github')]),
+        UI.row('Upstream (GPL-3.0)', 'github.com/InukaAsith/TwinDesk', [link('GitHub', 'upstream')]),
         UI.row(I18n.t('All releases'), I18n.t('Downloads for macOS, Windows and Linux'), [link(I18n.t('Releases'), 'releases')]),
         UI.row(I18n.t('Log files'), I18n.t('What TwinDesk did and any crash, to attach to a bug report'), [link(I18n.t('Open log folder'), 'logs')]),
       ], { cls: 'keep-on' }),
@@ -85,7 +86,7 @@ UI.tab({
     return (s) => {
       if (editions) editions.render(s);
       const a = s.about || { app: {}, pc: {} };
-      nameEl.textContent = a.app.name || 'TwinDesk';
+      nameEl.textContent = a.app.name || 'MACO TwinDesk';
       verEl.textContent = I18n.t('Version {version}', { version: a.app.version || s.version || '' });
       thanksRow.setHint(a.app.thanks || '');
       thanksRow.hidden = !a.app.thanks;

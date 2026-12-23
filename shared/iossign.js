@@ -66,7 +66,7 @@ const DEVICE_WAIT_MS = 30 * 1000; // a refresh the iPhone asked for waits this l
 const MAX_LINE = 256 * 1024;
 const MAX_STATE = 64 * 1024;
 const MAX_IPA = 4 * 1024 * 1024 * 1024;
-const RELEASE_API = 'https://api.github.com/repos/InukaAsith/TwinDesk/releases/latest';
+const RELEASE_API = 'https://api.github.com/repos/Maco3X/maco-twindesk/releases/latest'; // MACO TwinDesk's own releases (upstream: InukaAsith/TwinDesk)
 const RELEASE_MS = 6 * 60 * 60 * 1000;
 const { compare } = require('./updates.js');
 const str = (v, n = 200) => (typeof v === 'string' ? v.slice(0, n) : '');

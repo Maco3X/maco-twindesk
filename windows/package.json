@@ -1,8 +1,8 @@
 {
   "name": "macshare-win",
-  "productName": "TwinDesk",
+  "productName": "MACO TwinDesk",
   "version": "3.3.5",
-  "description": "TwinDesk for Windows: pair with a Mac, view its screen, share mouse, keyboard and clipboard.",
+  "description": "MACO TwinDesk for Windows — MACO's personal clone of TwinDesk (GPL-3.0, upstream InukaAsith/TwinDesk): pair with a phone (twindesk.local) or another computer, share screen, input, clipboard and files, with a Local API for MACO 2.0.",
   "license": "GPL-3.0",
   "private": true,
   "main": "main.js",

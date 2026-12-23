@@ -12,7 +12,7 @@
 'use strict';
 
 const I18n = require('./i18n.js');
-const REPO = 'InukaAsith/TwinDesk';
+const REPO = 'Maco3X/maco-twindesk'; // MACO TwinDesk: this clone's own repository (upstream: InukaAsith/TwinDesk)
 const API = `https://api.github.com/repos/${REPO}/releases/latest`;
 const RELEASES = `https://github.com/${REPO}/releases`;
 const FIRST_DELAY = 15 * 1000;
