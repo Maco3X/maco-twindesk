@@ -51,9 +51,11 @@ The installer is built by GitHub Actions:
   `/v1/layout`, `/v1/debug/*`, `/v1/task-alert/*`) plus MACO's `/v1/maco/info` and `/v1/maco/web/open`.
 - **MCP:** upstream's `tools/twindesk-mcp/server.js` (Debug tools) stays available; `.mcp.json` at the repo
   root points to it.
-- **Python bridge & FastAPI router (staged outside this repo):**
-  `work/twindesk-clone/maco/twindesk_bridge.py`, `work/twindesk-clone/maco/routers/twindesk_api.py`,
-  spec in `work/twindesk-clone/TWINDESK_API_SPEC.md`, merge steps in `work/twindesk-clone/MERGE_NOTES.md`.
+- **Python bridge (in this repo):** `maco/twindesk_bridge.py` — standard-library-only client
+  MACO 2.0 imports (`from maco.twindesk_bridge import TwinDeskBridge`); it reads
+  `%APPDATA%\MacShare\local-api.json` (or `$MACO_TWINDESK_API_FILE`) and calls
+  `/v1/maco/info`, `/v1/maco/web/open`, `/v1/status`, `/v1/clipboard` and `/v1/send`.
+  Run `python -m maco.twindesk_bridge` to print the current info as JSON.
 
 ## Build locally
 
